@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Digital Book Studio</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.min.mjs" type="module"></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace" aria-label="デジタルブック作成画面">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Local prototype</p>
+            <h1>Digital Book Studio</h1>
+          </div>
+          <div class="actions">
+            <button class="icon-button" id="resetButton" type="button" title="リセット" aria-label="リセット">
+              <span aria-hidden="true">↺</span>
+            </button>
+            <button class="secondary-button" id="demoButton" type="button">サンプル</button>
+            <button class="primary-button" id="pickButton" type="button">ファイルを選択</button>
+            <input id="fileInput" type="file" accept="application/pdf,image/*" multiple hidden />
+          </div>
+        </header>
+
+        <div class="drop-zone" id="dropZone">
+          <div class="drop-copy">
+            <strong>PDF / 画像をドラッグ＆ドロップ</strong>
+            <span>PDF、PNG、JPG、WebPをページとして読み込みます</span>
+          </div>
+        </div>
+
+        <section class="book-area" aria-live="polite">
+          <aside class="sidebar">
+            <div class="panel-title">
+              <span>Pages</span>
+              <output id="pageCount">0</output>
+            </div>
+            <div class="thumb-list" id="thumbList"></div>
+          </aside>
+
+          <section class="reader">
+            <div class="reader-toolbar">
+              <button class="tool-button" id="prevButton" type="button" title="前のページ" aria-label="前のページ">‹</button>
+              <output id="pageIndicator">No pages</output>
+              <button class="tool-button" id="nextButton" type="button" title="次のページ" aria-label="次のページ">›</button>
+              <label class="switch">
+                <input id="spreadToggle" type="checkbox" />
+                <span>見開き</span>
+              </label>
+              <div class="zoom-controls" aria-label="ズーム操作">
+                <button class="tool-button" id="zoomOutButton" type="button" title="ズームアウト" aria-label="ズームアウト">−</button>
+                <output id="zoomValue">100%</output>
+                <button class="tool-button" id="zoomInButton" type="button" title="ズームイン" aria-label="ズームイン">＋</button>
+                <button class="reset-zoom-button" id="zoomResetButton" type="button">100%</button>
+                <button class="reset-zoom-button" id="fitWidthButton" type="button">幅</button>
+              </div>
+            </div>
+
+            <div class="book-frame" id="bookFrame">
+              <div class="empty-state" id="emptyState">
+                <strong>ここにデジタルブックが生成されます</strong>
+                <span>ページ送り、サムネイル、見開き表示をローカルで試せます</span>
+              </div>
+              <div class="page-spread" id="pageSpread"></div>
+            </div>
+          </section>
+
+          <aside class="settings">
+            <div class="panel-title">Tools</div>
+            <label>
+              タイトル
+              <input id="bookTitle" type="text" value="My Digital Catalog" />
+            </label>
+            <label>
+              テーマ
+              <select id="themeSelect">
+                <option value="paper">Paper</option>
+                <option value="ink">Ink</option>
+                <option value="mint">Mint</option>
+              </select>
+            </label>
+            <label>
+              ズーム
+              <input id="zoomRange" type="range" min="100" max="500" value="100" step="10" />
+            </label>
+            <div class="tool-grid" aria-label="ブック操作">
+              <label>
+                ページ移動
+                <input id="pageJump" type="number" min="1" value="1" />
+              </label>
+              <label>
+                検索
+                <input id="searchInput" type="search" placeholder="ページ名で検索" />
+              </label>
+              <output class="tool-status" id="searchStatus">検索結果なし</output>
+            </div>
+            <div class="quick-actions">
+              <button class="utility-button" id="bookmarkButton" type="button">お気に入り</button>
+              <button class="utility-button" id="fullscreenButton" type="button">全画面</button>
+            </div>
+            <div class="feature-box">
+              <span>標準搭載イメージ</span>
+              <div class="feature-tags">
+                <button type="button" data-feature="toc">目次</button>
+                <button type="button" data-feature="bookmarks">お気に入り</button>
+                <button type="button" data-feature="history">閲覧履歴</button>
+                <button type="button" data-feature="search">検索</button>
+                <button type="button" data-feature="memo">ふせん</button>
+              </div>
+              <div class="feature-output" id="featureOutput">ブックを読み込むと操作できます</div>
+            </div>
+          </aside>
+        </section>
+      </section>
+    </main>
+
+    <script src="./app.js" type="module"></script>
+  </body>
+</html>
